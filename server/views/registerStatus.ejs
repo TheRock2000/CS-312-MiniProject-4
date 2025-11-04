@@ -1,0 +1,19 @@
+<%- include('partials/header') %>
+
+<br>
+<!--Message Header, shows result of login/register operation-->
+<div class="position-relative">
+    <h2 class="position-absolute top-0 start-50 translate-middle" ><%-result%></h2>
+</div>
+
+<br>
+<br>
+
+<!--This button goes back to landing page-->
+<div class="position-relative">
+    <form action="/" method="get" class="position-absolute top-10 start-50 translate-middle">
+        <button class="btn btn-primary" type="submit">Back to Main</button>
+    </form>
+</div>
+
+<%- include('partials/footer') %>

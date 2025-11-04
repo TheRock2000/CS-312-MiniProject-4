@@ -1,0 +1,55 @@
+<%- include('partials/header') %>
+
+<!--Main page for blog site. Shows all created posts-->
+<div class="container mt-4">
+
+    <!--signout button-->
+    <div class="position-absolute top-0 end-0 p-3">
+        <form action="/Signout" method="post" >
+            <button type="submit" class="btn btn btn-danger">Sign-out</button>
+        </form>
+    </div>
+
+    <div class="text-center">
+        <h1 >This is the Blogpost website.</h1>
+        <h2 >Tell us something!</h2>
+    </div>
+
+    
+
+    <!--Submission form when creating a post-->
+    <div>
+        <form action="/submit" method="post">
+        <!--Get the title of the post, the body and have a send button-->
+            <input type="text" name="title" placeholder="Title of Post" class="form-control mb-2">
+            <textarea name="userInput" rows="5" cols="40" placeholder="Blog about something..." class="form-control mb-2"></textarea>
+            <button type="submit" class="btn btn-primary">submit</button>
+            
+        </form>
+    </div>
+
+    <!--EJS code to render onto page posts db side-->
+    <% if(posts.length > 0){%>
+        <h2>Blog Posts:</h2>
+            <% posts.forEach(function(post) { %>
+                <div class="container mt-4 p-3 border rounded">
+                    <div class="row justify-content-center">
+                        <div class="col-md-8">
+                            <strong><%= post.title %></strong><br>
+                            <em>by <%= post.creator_user_id %> on <%= post.date_created %></em>
+                            <p><%= post.body %></p>
+                            <form  action="/edit/<%= post.blog_id %>" method="get" style="display:inline;">
+                                
+                                <button type="submit" class="btn btn-secondary">Edit</button>
+                            </form>
+                            <form  action="/delete/<%= post.blog_id %>" method="get" style="display: inline;">
+                                
+                                <button type="submit" class="btn btn-secondary">Delete post</button>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+    <% })} %>
+</div>
+
+<%- include('partials/footer') %>

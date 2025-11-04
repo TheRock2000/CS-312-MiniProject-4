@@ -1,0 +1,17 @@
+<%- include('partials/header') %>
+<!--Edit page when editing a blogpost-->
+<div class="container mt-4 bg-warning-subtle">
+    
+    <h1>Edit post</h1>
+    <!--form to send back to index.js when an edit is made to a post-->
+    <form action="/edit/<%= post.blog_id %>" method="post">
+        <div>
+            <input type="hidden" name="blog_id" value="<%= post.blog_id %>">
+            <input type="text" name="title" value="<%= post.title %>" required class="form-control mb-2">
+            <textarea name="userInput" rows="5" cols="40" required class="form-control mb-2"><%= post.body %></textarea>
+            <button type="submit" class="btn btn-secondary">Update</button>
+        </div>
+    </form>
+    
+</div>
+<%- include('partials/footer') %>

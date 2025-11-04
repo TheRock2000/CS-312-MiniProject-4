@@ -1,0 +1,22 @@
+<%- include('partials/header') %>
+
+<!--whole page-->
+<div>
+    <!--The entire sign in box-->
+    <div class="loginCred">
+        <form action="/loginCred" method="post">
+            <!--the input boxes for password and username-->
+            <div>
+                <input type="text" name="userName" placeholder="Unique Usename">
+                <input type="password" name="password" placeholder="Password">
+            </div>
+            <!--the submit button-->
+            <div>
+                <button type="submit" class="btn btn-primary">Log-in</button>
+            </div>
+        </form>
+    </div>
+
+</div>
+
+<%- include('partials/footer') %>

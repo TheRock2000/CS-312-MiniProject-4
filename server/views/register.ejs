@@ -1,0 +1,26 @@
+<%- include('partials/header') %>
+
+<!--whole page-->
+<div>
+    <!--The entire registration box-->
+    <div class="registration">
+        <form action="/registerCred" method="post">
+            <!--the input boxes and labels for username and password-->
+            <div>
+                <label for="registerUsername">Username:</label>
+                <input type="text" name="userName" placeholder="Unique Usename" id="registerUsername">
+                <label for="registerPassword">Password:</label>
+                <input type="password" name="password" placeholder="Password" id="registerPassword">
+                <label for="registerName">Name:</label>
+                <input type="text" name="realName" placeholder="Your name" id="registerName">
+            </div>
+            <!--the submit button-->
+            <div>
+                <button type="submit" class="btn btn-primary">submit</button>
+            </div>
+        </form>
+    </div>
+
+</div>
+
+<%- include('partials/footer') %>
